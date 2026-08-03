@@ -11,7 +11,15 @@ interface LabShellProps {
 export function LabShell({ children, onHome, showBack }: LabShellProps) {
   return (
     <div className="lab-bg min-h-dvh">
-      <div className="mx-auto flex min-h-dvh w-full max-w-5xl flex-col px-4 py-5 sm:px-6 sm:py-8">
+      <div className="pointer-events-none fixed inset-0 overflow-hidden">
+        <div className="floaty absolute -left-16 top-24 h-64 w-64 rounded-full bg-violet/10 blur-3xl" />
+        <div
+          className="floaty absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-orchid/10 blur-3xl"
+          style={{ animationDelay: '1.4s' }}
+        />
+      </div>
+
+      <div className="relative mx-auto flex min-h-dvh w-full max-w-7xl flex-col px-4 py-5 sm:px-6 sm:py-8 lg:px-10">
         {showBack && onHome ? (
           <div className="mb-5">
             <button type="button" onClick={onHome} className="btn-ghost !px-3 !py-2 text-sm">

@@ -2,19 +2,19 @@
 
 @theme {
   --font-display: "Sora", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 
-  --color-paper: #f7f6fb;
+  --color-paper: #f4f1fb;
   --color-surface: #ffffff;
   --color-ink: #17141f;
   --color-muted: #6b6578;
-  --color-line: #e7e2f0;
-  --color-soft: #f1ecfa;
+  --color-line: #e4ddf2;
+  --color-soft: #efe8fc;
   --color-violet: #7c3aed;
   --color-violet-deep: #5b21b6;
   --color-orchid: #8b5cf6;
   --color-mint: #059669;
-  --color-danger: #dc2626;
 }
 
 * {
@@ -43,15 +43,31 @@ body {
 
 .lab-bg {
   background:
-    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(124, 58, 237, 0.09), transparent 55%),
+    radial-gradient(ellipse 90% 55% at 50% -15%, rgba(124, 58, 237, 0.14), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 100% 20%, rgba(139, 92, 246, 0.08), transparent 50%),
+    radial-gradient(ellipse 35% 28% at 0% 80%, rgba(124, 58, 237, 0.07), transparent 50%),
     var(--color-paper);
 }
 
 .card {
   background: var(--color-surface);
   border: 1px solid var(--color-line);
-  border-radius: 1.25rem;
-  box-shadow: 0 10px 30px -22px rgba(23, 20, 31, 0.35);
+  border-radius: 1.35rem;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 18px 40px -28px rgba(91, 33, 182, 0.35);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--color-violet) 42%, var(--color-line));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.9) inset,
+    0 28px 50px -24px rgba(124, 58, 237, 0.45);
 }
 
 .btn-primary {
@@ -59,28 +75,35 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.8rem 1.25rem;
-  border-radius: 0.9rem;
+  padding: 0.85rem 1.3rem;
+  border-radius: 1rem;
   border: 1px solid transparent;
-  background: var(--color-violet);
+  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 55%, #6d28d9 100%);
   color: white;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.15s ease, transform 0.15s ease, opacity 0.15s ease;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+  box-shadow: 0 12px 28px -14px rgba(124, 58, 237, 0.8);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: var(--color-violet-deep);
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+  box-shadow: 0 16px 34px -12px rgba(124, 58, 237, 0.85);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(1px);
+  transform: translateY(0);
 }
 
 .btn-primary:disabled {
   opacity: 0.4;
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .btn-ghost {
@@ -88,20 +111,24 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  padding: 0.75rem 1.1rem;
-  border-radius: 0.9rem;
+  padding: 0.8rem 1.15rem;
+  border-radius: 1rem;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
   color: var(--color-ink);
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    transform 0.18s ease;
 }
 
 .btn-ghost:hover:not(:disabled) {
   border-color: color-mix(in oklab, var(--color-violet) 40%, var(--color-line));
   background: var(--color-soft);
+  transform: translateY(-1px);
 }
 
 .btn-ghost:disabled {
@@ -112,41 +139,54 @@ body {
 .chip {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.85rem;
   width: 100%;
-  padding: 0.9rem 1rem;
-  border-radius: 1rem;
+  min-height: 4.5rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 1.15rem;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
   color: var(--color-ink);
   text-align: left;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.18s ease,
+    background 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
 }
 
 .chip:hover {
-  border-color: color-mix(in oklab, var(--color-violet) 35%, var(--color-line));
+  border-color: color-mix(in oklab, var(--color-violet) 40%, var(--color-line));
   background: var(--color-soft);
+  transform: translateY(-2px);
 }
 
 .chip[data-active="true"] {
   border-color: var(--color-violet);
-  background: color-mix(in oklab, var(--color-violet) 8%, white);
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklab, var(--color-violet) 12%, white),
+    white 70%
+  );
   box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-violet) 14%, transparent);
+  transform: translateY(-1px);
 }
 
 .input-lab {
   width: 100%;
-  padding: 0.9rem 1rem;
-  border-radius: 1rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 1.05rem;
   border: 1px solid var(--color-line);
   background: var(--color-surface);
   color: var(--color-ink);
   font-family: var(--font-mono);
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 }
 
 .input-lab:focus {
@@ -161,12 +201,28 @@ body {
 .icon-badge {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.9rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  border-radius: 0.95rem;
   background: var(--color-soft);
   color: var(--color-violet);
   flex-shrink: 0;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.chip:hover .icon-badge,
+.card-interactive:hover .icon-badge {
+  background: var(--color-violet);
+  color: white;
+  transform: scale(1.05);
+}
+
+.chip[data-active="true"] .icon-badge {
+  background: var(--color-violet);
+  color: white;
 }
 
 .roulette-mask {
@@ -179,6 +235,15 @@ body {
   );
 }
 
+.spotify-embed {
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  min-height: 152px;
+  background: #f6f0ff;
+}
+
 @keyframes spin {
   to {
     transform: rotate(360deg);
@@ -189,8 +254,33 @@ body {
   animation: spin 0.9s linear infinite;
 }
 
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.floaty {
+  animation: floaty 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .spin {
+  .spin,
+  .floaty,
+  .card,
+  .chip,
+  .btn-primary,
+  .btn-ghost {
     animation: none !important;
+    transition: none !important;
+  }
+
+  .card-interactive:hover,
+  .chip:hover {
+    transform: none;
   }
 }
