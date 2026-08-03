@@ -26,7 +26,7 @@ const experiments = [
 
 export function Home({ onSelect }: HomeProps) {
   return (
-    <div className="flex flex-1 flex-col justify-center gap-10 py-4 lg:gap-14">
+    <div className="flex flex-1 flex-col justify-center gap-8 py-2 lg:gap-12">
       <div className="mx-auto max-w-4xl text-center">
         <motion.p
           initial={{ opacity: 0, y: 8 }}
@@ -40,16 +40,29 @@ export function Home({ onSelect }: HomeProps) {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.05, duration: 0.45 }}
-          className="font-serif text-[2.5rem] leading-[1.05] text-ink sm:text-5xl md:text-6xl lg:text-[4.25rem]"
+          className="font-serif text-[2.6rem] leading-[1.02] text-ink sm:text-5xl md:text-6xl lg:text-[4.4rem]"
         >
           Seja bem vindo ao nosso
-          <span className="mt-2 block bg-gradient-to-r from-violet via-orchid to-violet-deep bg-clip-text italic text-transparent">
+          <span className="relative mt-2 inline-block bg-gradient-to-r from-violet via-orchid to-violet-deep bg-clip-text italic text-transparent">
             laboratório de testes!!
+            <svg
+              viewBox="0 0 320 12"
+              className="absolute -bottom-1 left-0 w-full text-violet/50"
+              fill="none"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M4 9C60 4 120 3 160 6s100 3 156-3"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+            </svg>
           </span>
         </motion.h1>
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl gap-5 md:grid-cols-2 lg:gap-7">
+      <div className="mx-auto grid w-full max-w-6xl gap-5 md:grid-cols-2 lg:gap-8">
         {experiments.map((exp, i) => {
           const Icon = exp.Icon
           return (
@@ -62,9 +75,12 @@ export function Home({ onSelect }: HomeProps) {
               transition={{ delay: 0.12 + i * 0.08, duration: 0.4 }}
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.985 }}
-              className="card card-interactive group relative overflow-hidden p-6 text-left sm:p-8"
+              className="card card-interactive group relative min-h-[13rem] overflow-hidden p-6 text-left sm:p-8"
             >
-              <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-violet/10 blur-2xl transition duration-300 group-hover:bg-violet/20" />
+              <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-violet/10 blur-2xl transition duration-300 group-hover:bg-violet/25" />
+              <div className="pointer-events-none absolute bottom-4 right-5 font-serif text-[6.5rem] italic leading-none text-violet/[0.07] transition group-hover:text-violet/[0.14]">
+                {i + 1}
+              </div>
 
               <div className="relative flex items-start justify-between gap-4">
                 <span className="icon-badge !h-14 !w-14">
@@ -82,7 +98,7 @@ export function Home({ onSelect }: HomeProps) {
                 {exp.desc}
               </p>
 
-              <span className="relative mt-8 inline-flex items-center gap-1 text-sm font-semibold text-violet">
+              <span className="relative mt-7 inline-flex items-center gap-1 text-sm font-semibold text-violet">
                 Abrir experimento
                 <IconChevron size={16} className="transition group-hover:translate-x-1" />
               </span>

@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion'
 import { useMemo, useState, type ComponentType } from 'react'
 import {
   ENERGIES,
@@ -93,9 +92,10 @@ const ENERGY_ICONS: Record<Energy, IconComp> = {
 }
 
 function spotifyEmbedUrl(openUrl: string) {
-  // https://open.spotify.com/track/ID -> embed/track/ID
   return openUrl.replace('open.spotify.com/', 'open.spotify.com/embed/')
 }
+
+const STEP_LABELS = ['Gênero', 'Clima', 'Horário', 'Energia', 'Era']
 
 export function SpotifyExperiment() {
   const [step, setStep] = useState<Step>(0)
@@ -107,7 +107,6 @@ export function SpotifyExperiment() {
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState<RankedTrack[] | null>(null)
 
-  const progress = ((Math.min(step, 4) + (results ? 1 : 0)) / 5) * 100
   const ready = Boolean(genre && mood && time && energy && discovery)
   const top = results?.[0]
 
@@ -164,7 +163,7 @@ export function SpotifyExperiment() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-violet">
-            experimento
+            experimento · 02
           </p>
           <h1 className="mt-1 font-serif text-4xl text-ink sm:text-5xl">
             Recomendação de Algoritmo
@@ -181,27 +180,44 @@ export function SpotifyExperiment() {
         ) : null}
       </header>
 
-      <div className="h-1.5 overflow-hidden rounded-full bg-line">
-        <motion.div
-          className="h-full rounded-full bg-gradient-to-r from-orchid to-violet"
-          initial={false}
-          animate={{ width: `${progress}%` }}
-          transition={{ type: 'spring', stiffness: 140, damping: 22 }}
-        />
+      {/* step dots */}
+      <div className="flex items-center gap-2">
+        {STEP_LABELS.map((label, i) => (
+          <div key={label} className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => i < step && setStep(i as Step)}
+              className="group flex items-center gap-2"
+              title={label}
+            >
+              <span
+                className="step-dot"
+                data-state={i < step ? 'done' : i === step ? 'active' : 'todo'}
+              />
+              <span
+                className={`hidden font-mono text-[10px] uppercase tracking-[0.14em] sm:inline ${
+                  i === step ? 'text-violet' : 'text-muted/70'
+                }`}
+              >
+                {label}
+              </span>
+            </button>
+          </div>
+        ))}
       </div>
 
       <div className="grid flex-1 gap-5 xl:grid-cols-[1.35fr_0.75fr]">
-        <section className="card min-h-[28rem] p-5 sm:p-7">
+        <section className="card flex flex-col p-5 sm:p-7">
           {loading ? (
-            <div className="flex min-h-[24rem] flex-col items-center justify-center gap-3 text-center">
+            <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24 text-center">
               <span className="icon-badge !h-16 !w-16">
                 <IconSpinner size={28} />
               </span>
-              <p className="font-serif text-2xl text-ink">Montando a recomendação…</p>
+              <p className="font-serif text-3xl text-ink">Montando a recomendação…</p>
               <p className="text-sm text-muted">Cruzando gênero, horário e energia</p>
             </div>
           ) : step < 5 ? (
-            <div>
+            <div key={step} className="step-in flex flex-1 flex-col">
               <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
                 etapa {step + 1} / 5
               </p>
@@ -210,10 +226,10 @@ export function SpotifyExperiment() {
               <div
                 className={`mt-6 grid gap-3 ${
                   step === 0
-                    ? 'sm:grid-cols-2 xl:grid-cols-4'
+                    ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
                     : step === 1 || step === 2
-                      ? 'sm:grid-cols-2 lg:grid-cols-3'
-                      : 'sm:grid-cols-1 lg:grid-cols-3'
+                      ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+                      : 'grid-cols-1 sm:grid-cols-3'
                 }`}
               >
                 {step === 0 &&
@@ -291,7 +307,7 @@ export function SpotifyExperiment() {
                   })}
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-auto flex flex-wrap gap-3 pt-8">
                 {step > 0 && (
                   <button
                     type="button"
@@ -351,27 +367,13 @@ export function SpotifyExperiment() {
               como o score funciona
             </p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li>+40 gênero</li>
-              <li>+28 clima</li>
-              <li>+20 energia</li>
-              <li>+18 horário</li>
-              <li>+10 viés de era</li>
+              <li className="flex justify-between"><span>Gênero</span><span className="font-mono text-violet">+40</span></li>
+              <li className="flex justify-between"><span>Clima</span><span className="font-mono text-violet">+28</span></li>
+              <li className="flex justify-between"><span>Energia</span><span className="font-mono text-violet">+20</span></li>
+              <li className="flex justify-between"><span>Horário</span><span className="font-mono text-violet">+18</span></li>
+              <li className="flex justify-between"><span>Viés de era</span><span className="font-mono text-violet">+10</span></li>
             </ul>
           </div>
-
-          {top ? (
-            <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="card overflow-hidden p-3"
-            >
-              <img
-                src={top.track.cover}
-                alt=""
-                className="aspect-square w-full rounded-xl object-cover"
-              />
-            </motion.div>
-          ) : null}
         </aside>
       </div>
     </div>
@@ -393,13 +395,15 @@ function Choice({
 }) {
   return (
     <button type="button" className="chip" data-active={active} onClick={onClick}>
-      <span className="icon-badge !h-11 !w-11">
-        <Icon size={20} />
+      <span className="icon-badge !h-12 !w-12">
+        <Icon size={22} />
       </span>
       <span className="min-w-0">
-        <span className="block truncate text-ink">{title}</span>
+        <span className="block text-base text-ink">{title}</span>
         {subtitle ? (
-          <span className="mt-0.5 block text-xs font-normal text-muted">{subtitle}</span>
+          <span className="mt-0.5 block text-xs font-normal leading-snug text-muted">
+            {subtitle}
+          </span>
         ) : null}
       </span>
     </button>
@@ -418,7 +422,7 @@ function ResultView({
   const embed = spotifyEmbedUrl(top.track.spotifyUrl)
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="step-in flex flex-col gap-6">
       <div>
         <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-violet">
           Match · score {Math.round(top.score)}
@@ -426,27 +430,33 @@ function ResultView({
         <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">Sua faixa</h2>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-line bg-gradient-to-br from-soft via-surface to-surface">
-        <div className="grid gap-0 lg:grid-cols-[220px_1fr]">
-          <div className="bg-paper p-4 sm:p-5">
-            <img
-              src={top.track.cover}
-              alt={`Capa de ${top.track.title}`}
-              className="aspect-square w-full rounded-xl object-cover shadow-md ring-1 ring-line"
-            />
+      {/* dark hero — the lab goes dark when the answer lands */}
+      <div className="overflow-hidden rounded-3xl bg-plum text-white shadow-[0_30px_60px_-30px_rgba(36,17,66,0.8)]">
+        <div className="grid gap-0 lg:grid-cols-[240px_1fr]">
+          <div className="p-5 sm:p-6">
+            <div className="cover-glow cover-glow-animated">
+              <img
+                src={top.track.cover}
+                alt={`Capa de ${top.track.title}`}
+                className="aspect-square w-full rounded-[1.15rem] object-cover"
+              />
+            </div>
           </div>
 
-          <div className="flex min-w-0 flex-col justify-center p-5 sm:p-6">
-            <h3 className="font-serif text-3xl leading-tight text-ink sm:text-4xl">
+          <div className="flex min-w-0 flex-col justify-center p-5 pt-0 sm:p-6 lg:pt-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-orchid">
+              faixa perfeita
+            </p>
+            <h3 className="mt-1 font-serif text-3xl leading-tight sm:text-4xl">
               {top.track.title}
             </h3>
-            <p className="mt-1 text-base text-muted">{top.track.artist}</p>
-            <p className="mt-2 font-mono text-xs text-muted">
+            <p className="mt-1 text-white/70">{top.track.artist}</p>
+            <p className="mt-2 font-mono text-xs text-white/45">
               {top.track.album} · {top.track.year} · {top.track.bpm} BPM
             </p>
-            <p className="mt-3 text-sm text-ink/80">{top.track.previewHint}</p>
+            <p className="mt-3 text-sm text-white/75">{top.track.previewHint}</p>
 
-            <ul className="mt-4 space-y-1.5 text-sm text-muted">
+            <ul className="mt-4 space-y-1.5 text-sm text-white/65">
               {top.reasons.map((reason) => (
                 <li key={reason} className="flex items-start gap-2">
                   <span className="mt-0.5 text-mint">✓</span>
@@ -459,7 +469,7 @@ function ResultView({
               href={top.track.spotifyUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn-ghost mt-5 inline-flex w-fit"
+              className="mt-5 inline-flex w-fit items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
             >
               <IconSpotify size={18} />
               Abrir no app
@@ -468,7 +478,7 @@ function ResultView({
           </div>
         </div>
 
-        <div className="border-t border-line p-3 sm:p-4">
+        <div className="border-t border-white/10 bg-black/25 p-3 sm:p-4">
           <iframe
             title={`Spotify · ${top.track.title}`}
             src={`${embed}?utm_source=generator&theme=0`}
@@ -487,7 +497,7 @@ function ResultView({
             {rest.map((item, idx) => (
               <div
                 key={item.track.id}
-                className="overflow-hidden rounded-2xl border border-line bg-surface"
+                className="card-interactive overflow-hidden rounded-2xl border border-line bg-surface"
               >
                 <div className="flex items-center gap-3 p-3">
                   <img
