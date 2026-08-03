@@ -8,7 +8,17 @@ export type GenreId =
   | 'rnb'
   | 'indie'
 
-export type MoodId = 'focus' | 'treino' | 'chill' | 'festa' | 'sad' | 'drive'
+export type MoodId =
+  | 'focus'
+  | 'treino'
+  | 'chill'
+  | 'festa'
+  | 'sad'
+  | 'drive'
+  | 'estudo'
+  | 'romance'
+  | 'dormir'
+
 export type TimeSlot = 'manha' | 'tarde' | 'noite' | 'madrugada'
 export type Energy = 'baixa' | 'media' | 'alta'
 
@@ -28,24 +38,27 @@ export interface Track {
   previewHint: string
 }
 
-export const GENRES: { id: GenreId; label: string; emoji: string; blurb: string }[] = [
-  { id: 'trap', label: 'Trap', emoji: '💎', blurb: '808s pesados e flow afiado' },
-  { id: 'funk', label: 'Funk', emoji: '🔥', blurb: 'Batida BR que faz o chão tremer' },
-  { id: 'rap', label: 'Rap', emoji: '🎤', blurb: 'Letras densas e storytelling' },
-  { id: 'pop', label: 'Pop', emoji: '✨', blurb: 'Hooks grudentos e produção clean' },
-  { id: 'rock', label: 'Rock', emoji: '🎸', blurb: 'Guitarras e adrenalina' },
-  { id: 'eletronic', label: 'Eletrônica', emoji: '🎛️', blurb: 'Synths, drops e dancefloor' },
-  { id: 'rnb', label: 'R&B', emoji: '🌙', blurb: 'Voz aveludada e groove noturno' },
-  { id: 'indie', label: 'Indie', emoji: '🎧', blurb: 'Texturas alternativas e melodia' },
+export const GENRES: { id: GenreId; label: string; blurb: string }[] = [
+  { id: 'trap', label: 'Trap', blurb: '808s pesados e flow afiado' },
+  { id: 'funk', label: 'Funk', blurb: 'Batida BR que faz o chão tremer' },
+  { id: 'rap', label: 'Rap', blurb: 'Letras densas e storytelling' },
+  { id: 'pop', label: 'Pop', blurb: 'Hooks grudentos e produção clean' },
+  { id: 'rock', label: 'Rock', blurb: 'Guitarras e adrenalina' },
+  { id: 'eletronic', label: 'Eletrônica', blurb: 'Synths, drops e dancefloor' },
+  { id: 'rnb', label: 'R&B', blurb: 'Voz aveludada e groove noturno' },
+  { id: 'indie', label: 'Indie', blurb: 'Texturas alternativas e melodia' },
 ]
 
-export const MOODS: { id: MoodId; label: string; emoji: string }[] = [
-  { id: 'focus', label: 'Foco', emoji: '🧠' },
-  { id: 'treino', label: 'Treino', emoji: '💪' },
-  { id: 'chill', label: 'Chill', emoji: '☁️' },
-  { id: 'festa', label: 'Festa', emoji: '🎉' },
-  { id: 'sad', label: 'Melancolia', emoji: '🌧️' },
-  { id: 'drive', label: 'No carro', emoji: '🚗' },
+export const MOODS: { id: MoodId; label: string }[] = [
+  { id: 'focus', label: 'Foco' },
+  { id: 'estudo', label: 'Estudo' },
+  { id: 'treino', label: 'Treino' },
+  { id: 'chill', label: 'Chill' },
+  { id: 'festa', label: 'Festa' },
+  { id: 'sad', label: 'Melancolia' },
+  { id: 'drive', label: 'No carro' },
+  { id: 'romance', label: 'Romance' },
+  { id: 'dormir', label: 'Antes de dormir' },
 ]
 
 export const TIMES: { id: TimeSlot; label: string; range: string }[] = [
@@ -61,7 +74,7 @@ export const ENERGIES: { id: Energy; label: string; desc: string }[] = [
   { id: 'alta', label: 'Alta', desc: 'Pico de energia, volume no talo' },
 ]
 
-/** Real Spotify open links + iTunes artwork CDN covers */
+/** Real Spotify open links (oembed-verified) + iTunes artwork CDN covers */
 export const TRACKS: Track[] = [
   {
     id: 'blinding-lights',
@@ -133,7 +146,7 @@ export const TRACKS: Track[] = [
     artist: 'Harry Styles',
     album: "Harry's House",
     genre: 'pop',
-    moods: ['chill', 'sad', 'drive'],
+    moods: ['chill', 'sad', 'drive', 'romance'],
     times: ['manha', 'tarde'],
     energy: 'media',
     bpm: 174,
@@ -149,7 +162,7 @@ export const TRACKS: Track[] = [
     artist: 'Billie Eilish',
     album: 'WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?',
     genre: 'pop',
-    moods: ['focus', 'chill', 'drive'],
+    moods: ['focus', 'chill', 'drive', 'estudo'],
     times: ['noite', 'madrugada'],
     energy: 'media',
     bpm: 135,
@@ -229,7 +242,7 @@ export const TRACKS: Track[] = [
     artist: 'Travis Scott',
     album: 'Birds in the Trap Sing McKnight',
     genre: 'trap',
-    moods: ['chill', 'drive'],
+    moods: ['chill', 'drive', 'dormir'],
     times: ['noite', 'madrugada'],
     energy: 'media',
     bpm: 130,
@@ -245,7 +258,7 @@ export const TRACKS: Track[] = [
     artist: 'Kendrick Lamar',
     album: 'good kid, m.A.A.d city',
     genre: 'rap',
-    moods: ['chill', 'focus', 'drive'],
+    moods: ['chill', 'focus', 'drive', 'estudo'],
     times: ['tarde', 'noite'],
     energy: 'media',
     bpm: 72,
@@ -256,36 +269,20 @@ export const TRACKS: Track[] = [
     previewHint: 'Narrative West Coast com groove laid-back',
   },
   {
-    id: 'vai-malandra',
-    title: 'Vai Malandra',
-    artist: 'Anitta, MC Zaac, Maejor',
-    album: 'Vai Malandra',
+    id: 'envolver',
+    title: 'Envolver',
+    artist: 'Anitta',
+    album: 'Versions of Me',
     genre: 'funk',
-    moods: ['festa', 'treino'],
+    moods: ['festa', 'treino', 'drive'],
     times: ['tarde', 'noite'],
     energy: 'alta',
-    bpm: 130,
-    year: 2017,
-    spotifyUrl: 'https://open.spotify.com/track/3w5xK129Ux5t2eYpVdLWkp',
+    bpm: 95,
+    year: 2021,
+    spotifyUrl: 'https://open.spotify.com/track/14uO43Epex7Drb2NWsIULQ',
     cover:
-      'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/3d/11/25/3d1125ea-a6c7-9baa-02aa-bf772033493a/190296939372.jpg/600x600bb.jpg',
-    previewHint: 'Funk carioca global com batida quente',
-  },
-  {
-    id: 'olha-a-explosao',
-    title: 'Olha a Explosão',
-    artist: 'MC Kevinho',
-    album: 'Olha a Explosão',
-    genre: 'funk',
-    moods: ['festa', 'treino'],
-    times: ['tarde', 'noite'],
-    energy: 'alta',
-    bpm: 150,
-    year: 2016,
-    spotifyUrl: 'https://open.spotify.com/track/0E9ZjEAyAwOXZ7wJC0PD33',
-    cover:
-      'https://is1-ssl.mzstatic.com/image/thumb/Music123/v4/43/5d/23/435d2339-51af-1ed9-742e-6403753a9734/195081191683.jpg/600x600bb.jpg',
-    previewHint: 'Explosão de funk pra pista lotada',
+      'https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/c5/ba/2b/c5ba2b96-ff06-5f58-35ad-1c070973cee7/190296362989.jpg/600x600bb.jpg',
+    previewHint: 'Funk global com batida hipnótica',
   },
   {
     id: 'ta-ok',
@@ -298,9 +295,9 @@ export const TRACKS: Track[] = [
     energy: 'alta',
     bpm: 130,
     year: 2023,
-    spotifyUrl: 'https://open.spotify.com/track/0mL82sxCRjrs3br407IdJh',
+    spotifyUrl: 'https://open.spotify.com/track/7fjLxoq6S2VHqWhb8qwILj',
     cover:
-      'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/65/e2/62/65e262fb-d8a5-0550-1531-20c8a3351907/196871077576.jpg/600x600bb.jpg',
+      'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/e8/7d/2d/e87d2daa-d9f9-b5fc-5704-72ded2ffcf35/196871281270.jpg/600x600bb.jpg',
     previewHint: 'Funk brasileiro atual pra lotar a pista',
   },
   {
@@ -314,7 +311,7 @@ export const TRACKS: Track[] = [
     energy: 'alta',
     bpm: 135,
     year: 2022,
-    spotifyUrl: 'https://open.spotify.com/track/2m6Ko3CY1qXNUqPBIicJb5',
+    spotifyUrl: 'https://open.spotify.com/track/5zNxUkUW9WiV5oyg6gh2wB',
     cover:
       'https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/25/d8/e5/25d8e5e0-ba84-c2cd-a640-6cece1206345/190296503351.jpg/600x600bb.jpg',
     previewHint: 'Batidão moderno com groove irresistível',
@@ -368,20 +365,20 @@ export const TRACKS: Track[] = [
     previewHint: 'Nu-metal emocional com refrão imortal',
   },
   {
-    id: 'strobe',
-    title: 'Strobe',
-    artist: 'deadmau5',
-    album: 'For Lack of a Better Name',
+    id: 'sunset-lover',
+    title: 'Sunset Lover',
+    artist: 'Petit Biscuit',
+    album: 'Presence',
     genre: 'eletronic',
-    moods: ['focus', 'chill', 'drive'],
-    times: ['madrugada', 'noite'],
+    moods: ['chill', 'focus', 'estudo', 'dormir', 'drive'],
+    times: ['tarde', 'noite', 'madrugada'],
     energy: 'baixa',
-    bpm: 128,
-    year: 2009,
-    spotifyUrl: 'https://open.spotify.com/track/3O1CuJgqREcmiPjyiOvWjl',
+    bpm: 91,
+    year: 2015,
+    spotifyUrl: 'https://open.spotify.com/track/0hNduWmlWmEmuwEFcYvRu1',
     cover:
-      'https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f7/24/19/f724197c-b6b7-b2ad-94a9-06b2f5f95455/617465226458.jpg/600x600bb.jpg',
-    previewHint: 'Progressive house hipnótico de 10 minutos',
+      'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/78/1c/93/781c934a-c233-cfce-39db-31f7284969b4/cover.jpg/600x600bb.jpg',
+    previewHint: 'Tropical future-bass suave e hipnótico',
   },
   {
     id: 'levels',
@@ -410,7 +407,7 @@ export const TRACKS: Track[] = [
     energy: 'alta',
     bpm: 126,
     year: 2011,
-    spotifyUrl: 'https://open.spotify.com/track/0lLoxQQynP0ioHz971EAvb',
+    spotifyUrl: 'https://open.spotify.com/track/0TDLuuLlV54CkRRUOahJb4',
     cover:
       'https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/99/b4/7b/99b47bd8-2b22-e1ef-2e60-c5147f27a861/dj.thrvmjqj.jpg/600x600bb.jpg',
     previewHint: 'EDM épico com vocal poderoso da Sia',
@@ -421,12 +418,12 @@ export const TRACKS: Track[] = [
     artist: 'The Weeknd',
     album: 'Beauty Behind the Madness',
     genre: 'rnb',
-    moods: ['chill', 'sad'],
+    moods: ['chill', 'sad', 'romance', 'dormir'],
     times: ['noite', 'madrugada'],
     energy: 'baixa',
     bpm: 120,
     year: 2014,
-    spotifyUrl: 'https://open.spotify.com/track/4k8BLL3RwcWYvsIEVyOmWb',
+    spotifyUrl: 'https://open.spotify.com/track/4frLb7nWtsz2ymBE6k2GRP',
     cover:
       'https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fd/7a/13/fd7a1394-5ce1-6da6-93ad-977533762a1f/15UMGIM00463.rgb.jpg/600x600bb.jpg',
     previewHint: 'R&B orquestral sensual e cinematográfico',
@@ -437,7 +434,7 @@ export const TRACKS: Track[] = [
     artist: 'SZA',
     album: 'SOS',
     genre: 'rnb',
-    moods: ['sad', 'chill', 'drive'],
+    moods: ['sad', 'chill', 'drive', 'romance'],
     times: ['noite', 'madrugada'],
     energy: 'baixa',
     bpm: 89,
@@ -453,7 +450,7 @@ export const TRACKS: Track[] = [
     artist: 'The Weeknd',
     album: 'Starboy',
     genre: 'rnb',
-    moods: ['sad', 'chill', 'drive'],
+    moods: ['sad', 'chill', 'drive', 'romance'],
     times: ['noite', 'madrugada'],
     energy: 'media',
     bpm: 133,
@@ -469,7 +466,7 @@ export const TRACKS: Track[] = [
     artist: 'Glass Animals',
     album: 'Dreamland',
     genre: 'indie',
-    moods: ['chill', 'sad', 'drive'],
+    moods: ['chill', 'sad', 'drive', 'romance'],
     times: ['tarde', 'noite'],
     energy: 'media',
     bpm: 81,
@@ -485,7 +482,7 @@ export const TRACKS: Track[] = [
     artist: 'The Neighbourhood',
     album: 'I Love You.',
     genre: 'indie',
-    moods: ['chill', 'sad', 'focus'],
+    moods: ['chill', 'sad', 'focus', 'dormir', 'romance'],
     times: ['noite', 'madrugada'],
     energy: 'baixa',
     bpm: 124,
@@ -501,7 +498,7 @@ export const TRACKS: Track[] = [
     artist: 'M83',
     album: "Hurry Up, We're Dreaming",
     genre: 'indie',
-    moods: ['drive', 'chill', 'focus'],
+    moods: ['drive', 'chill', 'focus', 'estudo'],
     times: ['noite', 'madrugada'],
     energy: 'media',
     bpm: 105,
@@ -533,7 +530,7 @@ export const TRACKS: Track[] = [
     artist: 'Juice WRLD',
     album: 'Goodbye & Good Riddance',
     genre: 'trap',
-    moods: ['sad', 'chill'],
+    moods: ['sad', 'chill', 'dormir', 'romance'],
     times: ['noite', 'madrugada'],
     energy: 'baixa',
     bpm: 84,
@@ -565,7 +562,7 @@ export const TRACKS: Track[] = [
     artist: 'The Kid LAROI, Justin Bieber',
     album: 'F*CK LOVE 3: OVER YOU',
     genre: 'pop',
-    moods: ['sad', 'drive', 'festa'],
+    moods: ['sad', 'drive', 'festa', 'romance'],
     times: ['tarde', 'noite'],
     energy: 'alta',
     bpm: 170,
@@ -581,7 +578,7 @@ export const TRACKS: Track[] = [
     artist: 'Post Malone, Swae Lee',
     album: 'Spider-Man: Into the Spider-Verse',
     genre: 'pop',
-    moods: ['chill', 'drive', 'focus'],
+    moods: ['chill', 'drive', 'focus', 'estudo'],
     times: ['manha', 'tarde'],
     energy: 'media',
     bpm: 90,
@@ -597,7 +594,7 @@ export const TRACKS: Track[] = [
     artist: 'The Chainsmokers, Coldplay',
     album: 'Memories...Do Not Open',
     genre: 'eletronic',
-    moods: ['chill', 'drive', 'focus'],
+    moods: ['chill', 'drive', 'focus', 'romance', 'estudo'],
     times: ['tarde', 'noite'],
     energy: 'media',
     bpm: 103,
@@ -607,11 +604,27 @@ export const TRACKS: Track[] = [
       'https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/9d/56/6f/9d566f55-5253-bed6-5c31-df952dae649d/886446379289.jpg/600x600bb.jpg',
     previewHint: 'EDM-pop emocional com piano memorável',
   },
+  {
+    id: 'the-hills',
+    title: 'The Hills',
+    artist: 'The Weeknd',
+    album: 'Beauty Behind the Madness',
+    genre: 'rnb',
+    moods: ['sad', 'drive', 'dormir'],
+    times: ['noite', 'madrugada'],
+    energy: 'media',
+    bpm: 113,
+    year: 2015,
+    spotifyUrl: 'https://open.spotify.com/track/7fBv7CLKzipRk6EC6TWHOB',
+    cover:
+      'https://is1-ssl.mzstatic.com/image/thumb/Music122/v4/fd/7a/13/fd7a1394-5ce1-6da6-93ad-977533762a1f/15UMGIM00463.rgb.jpg/600x600bb.jpg',
+    previewHint: 'Dark R&B com refrão explosivo',
+  },
 ]
 
 export interface TasteProfile {
-  genre: GenreId
-  mood: MoodId
+  genres: GenreId[]
+  moods: MoodId[]
   time: TimeSlot
   energy: Energy
   discovery: 'classicos' | 'misto' | 'novidades'
@@ -624,22 +637,35 @@ export interface RankedTrack {
 }
 
 export function recommend(profile: TasteProfile, count = 3): RankedTrack[] {
-  const genreLabel = GENRES.find((g) => g.id === profile.genre)?.label ?? profile.genre
-  const moodLabel = MOODS.find((m) => m.id === profile.mood)?.label ?? profile.mood
+  const genreLabels = profile.genres
+    .map((id) => GENRES.find((g) => g.id === id)?.label ?? id)
+    .join(', ')
+  const moodLabels = profile.moods
+    .map((id) => MOODS.find((m) => m.id === id)?.label ?? id)
+    .join(', ')
   const timeLabel = TIMES.find((t) => t.id === profile.time)?.label ?? profile.time
 
   const ranked = TRACKS.map((track) => {
     let score = 0
     const reasons: string[] = []
 
-    if (track.genre === profile.genre) {
+    if (profile.genres.includes(track.genre)) {
       score += 40
-      reasons.push(`encaixa no gênero ${genreLabel}`)
+      reasons.push(
+        profile.genres.length > 1
+          ? `encaixa nos gêneros ${genreLabels}`
+          : `encaixa no gênero ${genreLabels}`,
+      )
     }
 
-    if (track.moods.includes(profile.mood)) {
+    const moodHit = track.moods.some((m) => profile.moods.includes(m))
+    if (moodHit) {
       score += 28
-      reasons.push(`combina com o clima de ${moodLabel}`)
+      reasons.push(
+        profile.moods.length > 1
+          ? `combina com climas como ${moodLabels}`
+          : `combina com o clima de ${moodLabels}`,
+      )
     }
 
     if (track.times.includes(profile.time)) {

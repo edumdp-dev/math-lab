@@ -36,9 +36,12 @@ import {
   IconReset,
   IconRnb,
   IconRock,
+  IconRomance,
   IconSad,
+  IconSleep,
   IconSpinner,
   IconSpotify,
+  IconStudy,
   IconSun,
   IconTrap,
   IconWorkout,
@@ -76,6 +79,9 @@ const MOOD_ICONS: Record<MoodId, IconComp> = {
   festa: IconParty,
   sad: IconSad,
   drive: IconDrive,
+  estudo: IconStudy,
+  romance: IconRomance,
+  dormir: IconSleep,
 }
 
 const TIME_ICONS: Record<TimeSlot, IconComp> = {
@@ -97,35 +103,39 @@ function spotifyEmbedUrl(openUrl: string) {
 
 const STEP_LABELS = ['Gênero', 'Clima', 'Horário', 'Energia', 'Era']
 
+function toggleInList<T>(list: T[], value: T): T[] {
+  return list.includes(value) ? list.filter((x) => x !== value) : [...list, value]
+}
+
 export function SpotifyExperiment() {
   const [step, setStep] = useState<Step>(0)
-  const [genre, setGenre] = useState<GenreId | null>(null)
-  const [mood, setMood] = useState<MoodId | null>(null)
+  const [genres, setGenres] = useState<GenreId[]>([])
+  const [moods, setMoods] = useState<MoodId[]>([])
   const [time, setTime] = useState<TimeSlot | null>(null)
   const [energy, setEnergy] = useState<Energy | null>(null)
   const [discovery, setDiscovery] = useState<TasteProfile['discovery'] | null>(null)
   const [loading, setLoading] = useState(false)
   const [results, setResults] = useState<RankedTrack[] | null>(null)
 
-  const ready = Boolean(genre && mood && time && energy && discovery)
+  const ready = genres.length > 0 && moods.length > 0 && time && energy && discovery
   const top = results?.[0]
 
   async function finish() {
-    if (!genre || !mood || !time || !energy || !discovery) return
+    if (!time || !energy || !discovery || genres.length === 0 || moods.length === 0) return
     setLoading(true)
     setResults(null)
     const { promise, resolve } = Promise.withResolvers<void>()
     setTimeout(resolve, 1000)
     await promise
-    setResults(recommend({ genre, mood, time, energy, discovery }, 3))
+    setResults(recommend({ genres, moods, time, energy, discovery }, 3))
     setLoading(false)
     setStep(5)
   }
 
   function restart() {
     setStep(0)
-    setGenre(null)
-    setMood(null)
+    setGenres([])
+    setMoods([])
     setTime(null)
     setEnergy(null)
     setDiscovery(null)
@@ -136,23 +146,35 @@ export function SpotifyExperiment() {
   const title = useMemo(() => {
     if (loading) return 'Buscando faixa…'
     if (step === 5) return 'Sua faixa'
-    if (step === 0) return 'Qual gênero puxa você?'
-    if (step === 1) return 'Qual o clima?'
+    if (step === 0) return 'Quais gêneros puxam você?'
+    if (step === 1) return 'Quais climas combinam?'
     if (step === 2) return 'Em que horário você escuta?'
     if (step === 3) return 'Quanto de energia?'
     return 'Clássicos ou novidade?'
   }, [loading, step])
 
   const canContinue =
-    (step === 0 && genre) ||
-    (step === 1 && mood) ||
+    (step === 0 && genres.length > 0) ||
+    (step === 1 && moods.length > 0) ||
     (step === 2 && time) ||
     (step === 3 && energy) ||
     (step === 4 && discovery)
 
   const profile = [
-    { label: 'Gênero', value: GENRES.find((g) => g.id === genre)?.label },
-    { label: 'Clima', value: MOODS.find((m) => m.id === mood)?.label },
+    {
+      label: 'Gênero',
+      value:
+        genres.length > 0
+          ? genres.map((id) => GENRES.find((g) => g.id === id)?.label ?? id).join(', ')
+          : undefined,
+    },
+    {
+      label: 'Clima',
+      value:
+        moods.length > 0
+          ? moods.map((id) => MOODS.find((m) => m.id === id)?.label ?? id).join(', ')
+          : undefined,
+    },
     { label: 'Horário', value: TIMES.find((t) => t.id === time)?.label },
     { label: 'Energia', value: ENERGIES.find((e) => e.id === energy)?.label },
     { label: 'Era', value: DISCOVERY.find((d) => d.id === discovery)?.label },
@@ -169,7 +191,7 @@ export function SpotifyExperiment() {
             Recomendação de Algoritmo
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-muted sm:text-base">
-            Questionário curto, score transparente e player embutido do Spotify.
+            Multi-seleção de gosto, score transparente e player embutido do Spotify.
           </p>
         </div>
         {step > 0 || results ? (
@@ -180,34 +202,32 @@ export function SpotifyExperiment() {
         ) : null}
       </header>
 
-      {/* step dots */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {STEP_LABELS.map((label, i) => (
-          <div key={label} className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => i < step && setStep(i as Step)}
-              className="group flex items-center gap-2"
-              title={label}
+          <button
+            key={label}
+            type="button"
+            onClick={() => i < step && setStep(i as Step)}
+            className="group flex items-center gap-2"
+            title={label}
+          >
+            <span
+              className="step-dot"
+              data-state={i < step ? 'done' : i === step ? 'active' : 'todo'}
+            />
+            <span
+              className={`hidden font-mono text-[10px] uppercase tracking-[0.14em] sm:inline ${
+                i === step ? 'text-violet' : 'text-muted/70'
+              }`}
             >
-              <span
-                className="step-dot"
-                data-state={i < step ? 'done' : i === step ? 'active' : 'todo'}
-              />
-              <span
-                className={`hidden font-mono text-[10px] uppercase tracking-[0.14em] sm:inline ${
-                  i === step ? 'text-violet' : 'text-muted/70'
-                }`}
-              >
-                {label}
-              </span>
-            </button>
-          </div>
+              {label}
+            </span>
+          </button>
         ))}
       </div>
 
-      <div className="grid flex-1 gap-5 xl:grid-cols-[1.35fr_0.75fr]">
-        <section className="card flex flex-col p-5 sm:p-7">
+      <div className="grid flex-1 gap-5 xl:grid-cols-12">
+        <section className="card flex min-h-[28rem] flex-col p-5 sm:p-7 xl:col-span-8">
           {loading ? (
             <div className="flex flex-1 flex-col items-center justify-center gap-3 py-24 text-center">
               <span className="icon-badge !h-16 !w-16">
@@ -218,18 +238,30 @@ export function SpotifyExperiment() {
             </div>
           ) : step < 5 ? (
             <div key={step} className="step-in flex flex-1 flex-col">
-              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
-                etapa {step + 1} / 5
-              </p>
-              <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">{title}</h2>
+              <div className="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                    etapa {step + 1} / 5
+                  </p>
+                  <h2 className="mt-2 font-serif text-3xl text-ink sm:text-4xl">{title}</h2>
+                </div>
+                {(step === 0 || step === 1) && (
+                  <p className="rounded-full bg-soft px-3 py-1 font-mono text-[11px] text-violet">
+                    multi-seleção · {step === 0 ? genres.length : moods.length} escolhido
+                    {(step === 0 ? genres.length : moods.length) === 1 ? '' : 's'}
+                  </p>
+                )}
+              </div>
 
               <div
                 className={`mt-6 grid gap-3 ${
                   step === 0
                     ? 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4'
-                    : step === 1 || step === 2
+                    : step === 1
                       ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
-                      : 'grid-cols-1 sm:grid-cols-3'
+                      : step === 2
+                        ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+                        : 'grid-cols-1 sm:grid-cols-3'
                 }`}
               >
                 {step === 0 &&
@@ -238,8 +270,8 @@ export function SpotifyExperiment() {
                     return (
                       <Choice
                         key={g.id}
-                        active={genre === g.id}
-                        onClick={() => setGenre(g.id)}
+                        active={genres.includes(g.id)}
+                        onClick={() => setGenres((prev) => toggleInList(prev, g.id))}
                         title={g.label}
                         subtitle={g.blurb}
                         Icon={Icon}
@@ -253,8 +285,8 @@ export function SpotifyExperiment() {
                     return (
                       <Choice
                         key={m.id}
-                        active={mood === m.id}
-                        onClick={() => setMood(m.id)}
+                        active={moods.includes(m.id)}
+                        onClick={() => setMoods((prev) => toggleInList(prev, m.id))}
                         title={m.label}
                         Icon={Icon}
                       />
@@ -344,7 +376,7 @@ export function SpotifyExperiment() {
           )}
         </section>
 
-        <aside className="flex flex-col gap-4">
+        <aside className="flex flex-col gap-4 xl:col-span-4">
           <div className="card p-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
               perfil coletado
@@ -353,10 +385,12 @@ export function SpotifyExperiment() {
               {profile.map((row) => (
                 <div
                   key={row.label}
-                  className="flex items-center justify-between gap-3 border-b border-line pb-2 last:border-0 last:pb-0"
+                  className="flex items-start justify-between gap-3 border-b border-line pb-2 last:border-0 last:pb-0"
                 >
                   <dt className="text-sm text-muted">{row.label}</dt>
-                  <dd className="text-sm font-semibold text-ink">{row.value ?? '—'}</dd>
+                  <dd className="max-w-[60%] text-right text-sm font-semibold text-ink">
+                    {row.value ?? '—'}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -367,11 +401,26 @@ export function SpotifyExperiment() {
               como o score funciona
             </p>
             <ul className="mt-3 space-y-2 text-sm text-muted">
-              <li className="flex justify-between"><span>Gênero</span><span className="font-mono text-violet">+40</span></li>
-              <li className="flex justify-between"><span>Clima</span><span className="font-mono text-violet">+28</span></li>
-              <li className="flex justify-between"><span>Energia</span><span className="font-mono text-violet">+20</span></li>
-              <li className="flex justify-between"><span>Horário</span><span className="font-mono text-violet">+18</span></li>
-              <li className="flex justify-between"><span>Viés de era</span><span className="font-mono text-violet">+10</span></li>
+              <li className="flex justify-between">
+                <span>Gênero</span>
+                <span className="font-mono text-violet">+40</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Clima</span>
+                <span className="font-mono text-violet">+28</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Energia</span>
+                <span className="font-mono text-violet">+20</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Horário</span>
+                <span className="font-mono text-violet">+18</span>
+              </li>
+              <li className="flex justify-between">
+                <span>Viés de era</span>
+                <span className="font-mono text-violet">+10</span>
+              </li>
             </ul>
           </div>
         </aside>
@@ -430,7 +479,6 @@ function ResultView({
         <h2 className="mt-1 font-serif text-3xl text-ink sm:text-4xl">Sua faixa</h2>
       </div>
 
-      {/* dark hero — the lab goes dark when the answer lands */}
       <div className="overflow-hidden rounded-3xl bg-plum text-white shadow-[0_30px_60px_-30px_rgba(36,17,66,0.8)]">
         <div className="grid gap-0 lg:grid-cols-[240px_1fr]">
           <div className="p-5 sm:p-6">
@@ -497,7 +545,7 @@ function ResultView({
             {rest.map((item, idx) => (
               <div
                 key={item.track.id}
-                className="card-interactive overflow-hidden rounded-2xl border border-line bg-surface"
+                className="overflow-hidden rounded-2xl border border-line bg-surface"
               >
                 <div className="flex items-center gap-3 p-3">
                   <img

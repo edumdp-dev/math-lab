@@ -75,7 +75,7 @@ export function Home({ onSelect }: HomeProps) {
               transition={{ delay: 0.12 + i * 0.08, duration: 0.4 }}
               whileHover={{ y: -6 }}
               whileTap={{ scale: 0.985 }}
-              className="card card-interactive group relative min-h-[13rem] overflow-hidden p-6 text-left sm:p-8"
+              className="card card-interactive group relative min-h-[13rem] cursor-pointer overflow-hidden p-6 text-left outline-none focus-visible:ring-2 focus-visible:ring-violet/40 sm:p-8"
             >
               <div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-violet/10 blur-2xl transition duration-300 group-hover:bg-violet/25" />
               <div className="pointer-events-none absolute bottom-4 right-5 font-serif text-[6.5rem] italic leading-none text-violet/[0.07] transition group-hover:text-violet/[0.14]">

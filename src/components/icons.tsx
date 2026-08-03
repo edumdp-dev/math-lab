@@ -118,10 +118,12 @@ export function IconExternal(props: IconProps) {
 export function IconTrap(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <path d="M5 17c1.8-6 4.2-9.5 7-9.5S17.2 11 19 17" />
-      <path d="M8 17v2.5M12 12.5V19.5M16 17v2.5" />
-      <path d="M7 9.5c1.5-2 3.2-3 5-3s3.5 1 5 3" />
-      <circle cx="12" cy="7" r="1.3" fill="currentColor" stroke="none" />
+      {/* speaker / 808 sub */}
+      <rect x="4" y="6" width="7" height="12" rx="1.5" />
+      <path d="M11 8.5 18.5 5v14L11 15.5" fill="currentColor" fillOpacity="0.12" />
+      <path d="M11 8.5 18.5 5v14L11 15.5Z" />
+      <circle cx="7.5" cy="12" r="2.1" />
+      <path d="M20 9.2c1 .9 1.6 2.1 1.6 3.4S21 14.9 20 15.8" />
     </svg>
   )
 }
@@ -129,10 +131,13 @@ export function IconTrap(props: IconProps) {
 export function IconFunk(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <circle cx="12" cy="12" r="8.2" />
-      <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
-      <path d="M12 3.8v2.4M12 17.8v2.4M3.8 12h2.4M17.8 12h2.4" />
-      <path d="m7.2 7.2 1.7 1.7M15.1 15.1l1.7 1.7M16.8 7.2l-1.7 1.7M8.9 15.1l-1.7 1.7" />
+      {/* paredão / stacked speakers */}
+      <rect x="5" y="4" width="14" height="7" rx="1.4" />
+      <rect x="5" y="13" width="14" height="7" rx="1.4" />
+      <circle cx="12" cy="7.5" r="2" fill="currentColor" fillOpacity="0.15" />
+      <circle cx="12" cy="7.5" r="2" />
+      <circle cx="9" cy="16.5" r="1.5" />
+      <circle cx="15" cy="16.5" r="1.5" />
     </svg>
   )
 }
@@ -140,11 +145,14 @@ export function IconFunk(props: IconProps) {
 export function IconRap(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <rect x="8.2" y="3.8" width="7.6" height="11" rx="3.8" />
-      <path d="M12 14.8v3.4" />
-      <path d="M8.2 20.2h7.6" />
-      <path d="M5.8 11.2H4.6A1.8 1.8 0 0 0 2.8 13v0a1.8 1.8 0 0 0 1.8 1.8h1.2" />
-      <path d="M18.2 11.2h1.2a1.8 1.8 0 0 1 1.8 1.8v0a1.8 1.8 0 0 1-1.8 1.8h-1.2" />
+      {/* handheld mic */}
+      <path d="M9 3.8h6a2.4 2.4 0 0 1 0 4.8H9a2.4 2.4 0 0 1 0-4.8Z" fill="currentColor" fillOpacity="0.12" />
+      <path d="M9 3.8h6a2.4 2.4 0 0 1 0 4.8H9a2.4 2.4 0 0 1 0-4.8Z" />
+      <path d="M10 4.6v3.2M12 4.6v3.2M14 4.6v3.2" />
+      <path d="M12 8.6v5.4" />
+      <path d="M9.2 14h5.6" />
+      <path d="M10.5 14 9 20.2M13.5 14 15 20.2" />
+      <path d="M8.5 20.2h7" />
     </svg>
   )
 }
@@ -152,12 +160,15 @@ export function IconRap(props: IconProps) {
 export function IconPop(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
+      {/* sparkle burst */}
       <path
-        d="M12 3.6 13.7 9h5.7l-4.6 3.4 1.8 5.5L12 14.8 7.4 17.9l1.8-5.5L4.6 9h5.7L12 3.6Z"
+        d="M12 2.8 13.4 8.2 18.8 9.6 13.4 11 12 16.4 10.6 11 5.2 9.6 10.6 8.2 12 2.8Z"
         fill="currentColor"
-        fillOpacity="0.12"
+        fillOpacity="0.15"
       />
-      <path d="M12 3.6 13.7 9h5.7l-4.6 3.4 1.8 5.5L12 14.8 7.4 17.9l1.8-5.5L4.6 9h5.7L12 3.6Z" />
+      <path d="M12 2.8 13.4 8.2 18.8 9.6 13.4 11 12 16.4 10.6 11 5.2 9.6 10.6 8.2 12 2.8Z" />
+      <path d="M18.2 14.2 18.8 16.4 21 17l-2.2.6-.6 2.2-.6-2.2-2.2-.6 2.2-.6.6-2.2Z" />
+      <path d="M5.4 15.5 5.8 17 7.3 17.4 5.8 17.8 5.4 19.3 5 17.8 3.5 17.4 5 17 5.4 15.5Z" />
     </svg>
   )
 }
@@ -165,10 +176,12 @@ export function IconPop(props: IconProps) {
 export function IconRock(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <path d="M8.2 14.8c.8 1.7 2.2 2.9 3.8 2.9s3-1.2 3.8-2.9" />
-      <path d="m7 9.5 2.2-4.2L12 8l2.8-2.7L17 9.5" />
-      <path d="M6.2 13.2h11.6" />
-      <path d="M9.2 13.2 8 19.2M14.8 13.2 16 19.2" />
+      {/* metal horns /m\ hand */}
+      <path d="M7.2 20.2V10.5a1.4 1.4 0 0 1 2.8 0v4.2" />
+      <path d="M10 14.8V8.2a1.4 1.4 0 0 1 2.8 0v6.2" />
+      <path d="M12.8 14.4V9.4a1.4 1.4 0 0 1 2.8 0v5.4" />
+      <path d="M15.6 14.8V6.8a1.4 1.4 0 1 1 2.8 0v13.4" />
+      <path d="M7.2 15.6c1.4 2.4 3.4 3.6 4.8 3.6s3.4-1.2 4.8-3.6" />
     </svg>
   )
 }
@@ -176,10 +189,13 @@ export function IconRock(props: IconProps) {
 export function IconElectronic(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <rect x="3.8" y="7" width="16.4" height="10" rx="2.2" />
-      <path d="M7.5 10.2v3.6M12 9v6M16.5 10.2v3.6" />
-      <path d="M8 17v2.2M16 17v2.2" />
-      <path d="M9.5 7V5.2M14.5 7V5.2" />
+      {/* vinyl + tonearm */}
+      <circle cx="11" cy="13" r="7.2" fill="currentColor" fillOpacity="0.1" />
+      <circle cx="11" cy="13" r="7.2" />
+      <circle cx="11" cy="13" r="2.2" />
+      <circle cx="11" cy="13" r="0.7" fill="currentColor" stroke="none" />
+      <path d="M16.8 5.2 20 4.4l-.4 3.2-1.6.4" />
+      <path d="M18.4 5.6 14.2 10" />
     </svg>
   )
 }
@@ -187,12 +203,14 @@ export function IconElectronic(props: IconProps) {
 export function IconRnb(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <path d="M5 15.8c2.4-4.4 5.2-6.6 7-6.6s4.6 2.2 7 6.6" />
-      <path d="M8.2 10.2c.7-.7 1.6-1.1 2.5-1.1" />
-      <path d="M15.8 10.2c-.7-.7-1.6-1.1-2.5-1.1" />
-      <path d="M9 17.8c.9.7 1.9 1.1 3 1.1s2.1-.4 3-1.1" />
-      <circle cx="9.2" cy="12.4" r="0.9" fill="currentColor" stroke="none" />
-      <circle cx="14.8" cy="12.4" r="0.9" fill="currentColor" stroke="none" />
+      {/* heart + waveform */}
+      <path
+        d="M12 20s-6.2-3.8-7.8-7.2C2.8 9.8 4 7.2 6.4 6.6c1.5-.4 3 .3 3.8 1.6.8-1.3 2.3-2 3.8-1.6 2.4.6 3.6 3.2 2.2 6.2C18.2 16.2 12 20 12 20Z"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
+      <path d="M12 20s-6.2-3.8-7.8-7.2C2.8 9.8 4 7.2 6.4 6.6c1.5-.4 3 .3 3.8 1.6.8-1.3 2.3-2 3.8-1.6 2.4.6 3.6 3.2 2.2 6.2C18.2 16.2 12 20 12 20Z" />
+      <path d="M8.2 12.4h1.4l1 2.2 1.6-4.4 1.2 3.2H15" />
     </svg>
   )
 }
@@ -200,11 +218,14 @@ export function IconRnb(props: IconProps) {
 export function IconIndie(props: IconProps) {
   return (
     <svg {...svgProps(props)}>
-      <path d="M4.5 14.5a7.5 7.5 0 0 1 15 0" />
-      <path d="M7.2 14.5a4.8 4.8 0 0 1 9.6 0" />
-      <circle cx="12" cy="14.5" r="1.5" fill="currentColor" stroke="none" />
-      <path d="M12 8.8V4.8" />
-      <path d="m9.8 6.4 2.2-1.6 2.2 1.6" />
+      {/* cassette */}
+      <rect x="3.5" y="6.5" width="17" height="11" rx="2" fill="currentColor" fillOpacity="0.1" />
+      <rect x="3.5" y="6.5" width="17" height="11" rx="2" />
+      <circle cx="8.2" cy="12" r="2" />
+      <circle cx="15.8" cy="12" r="2" />
+      <path d="M10.2 12h3.6" />
+      <path d="M7 8.4h10" />
+      <path d="M7 15.6h4" />
     </svg>
   )
 }
@@ -266,6 +287,40 @@ export function IconDrive(props: IconProps) {
       <circle cx="7.6" cy="16" r="0.95" fill="currentColor" stroke="none" />
       <circle cx="16.4" cy="16" r="0.95" fill="currentColor" stroke="none" />
       <path d="M8.4 11.2h7.2" />
+    </svg>
+  )
+}
+
+export function IconStudy(props: IconProps) {
+  return (
+    <svg {...svgProps(props)}>
+      <path d="M4.5 7.5 12 4.5 19.5 7.5 12 10.5 4.5 7.5Z" />
+      <path d="M7 9v6.2c0 .8 2.2 2.3 5 2.3s5-1.5 5-2.3V9" />
+      <path d="M19.5 7.5V15" />
+      <path d="M19.5 15c0 1-1.2 1.8-2.2 1.8" />
+    </svg>
+  )
+}
+
+export function IconRomance(props: IconProps) {
+  return (
+    <svg {...svgProps(props)}>
+      <path
+        d="M12 20.2S4.8 15.6 3.6 11.4C2.6 8.2 4.4 5.4 7.4 5c1.8-.3 3.4.7 4.6 2.2C13.2 5.7 14.8 4.7 16.6 5c3 .4 4.8 3.2 3.8 6.4C19.2 15.6 12 20.2 12 20.2Z"
+        fill="currentColor"
+        fillOpacity="0.12"
+      />
+      <path d="M12 20.2S4.8 15.6 3.6 11.4C2.6 8.2 4.4 5.4 7.4 5c1.8-.3 3.4.7 4.6 2.2C13.2 5.7 14.8 4.7 16.6 5c3 .4 4.8 3.2 3.8 6.4C19.2 15.6 12 20.2 12 20.2Z" />
+    </svg>
+  )
+}
+
+export function IconSleep(props: IconProps) {
+  return (
+    <svg {...svgProps(props)}>
+      <path d="M14.8 18.5A7 7 0 0 1 7.2 6.8 7.2 7.2 0 1 0 14.8 18.5Z" />
+      <path d="M15.2 5.2h3.4l-3.4 3.6h3.6" />
+      <path d="M18.4 10.8h2.2l-2.2 2.3h2.4" />
     </svg>
   )
 }
